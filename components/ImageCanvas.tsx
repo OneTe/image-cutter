@@ -67,7 +67,7 @@ const ImageCanvas: React.FC<ImageCanvasProps> = ({
     : "auto";
 
   return (
-    <div className="bg-white/60 backdrop-blur-xl rounded-[2.5rem] border border-white/80 shadow-2xl shadow-emerald-900/5 overflow-hidden flex flex-col transition-all hover:shadow-emerald-900/10 h-full">
+    <div className="bg-white/60 backdrop-blur-xl rounded-[2.5rem] border border-white/80 shadow-2xl shadow-emerald-900/5 overflow-hidden flex flex-col hover:shadow-emerald-900/10 h-full">
       {/* Canvas Header */}
       <div className="p-6 border-b border-gray-100/50 flex items-center justify-between bg-white/40 backdrop-blur-md sticky top-0 z-30">
         <div className="flex items-center gap-3">
@@ -129,7 +129,7 @@ const ImageCanvas: React.FC<ImageCanvasProps> = ({
         
         <div 
           ref={imageFrameRef} 
-          className="relative shadow-2xl shadow-emerald-900/10 rounded-lg bg-white p-1 transition-transform duration-500 touch-none select-none"
+          className="relative shadow-2xl shadow-emerald-900/10 rounded-lg bg-white p-1 touch-none select-none"
         >
           <img 
             src={imageSrc} 

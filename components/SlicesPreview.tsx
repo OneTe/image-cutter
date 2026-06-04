@@ -47,19 +47,21 @@ const SlicesPreview: React.FC<SlicesPreviewProps> = ({
         )}
       </div>
       
-      <div className="flex-1 overflow-y-auto pr-2 custom-scrollbar">
-        {isProcessing ? (
-          <div className="flex flex-col items-center justify-center py-20 text-emerald-400 bg-emerald-50/20 rounded-3xl border border-dashed border-emerald-200 animate-pulse">
-            <RefreshCw className="animate-spin mb-3 text-emerald-500" size={32} />
-            <p className="text-xs font-black uppercase tracking-[0.2em] text-emerald-600">{texts.processing}</p>
+      <div className="flex-1 overflow-y-auto pr-2 custom-scrollbar relative">
+        {/* Minimal loading indicator for feedback without layout shift */}
+        {isProcessing && (
+          <div className="absolute top-0 right-0 z-10 p-2">
+            <RefreshCw className="animate-spin text-emerald-500" size={20} />
           </div>
-        ) : slicedImages.length === 0 ? (
+        )}
+
+        {slicedImages.length === 0 && !isProcessing ? (
           <div className="flex flex-col items-center justify-center py-20 text-gray-300 bg-gray-50/30 rounded-3xl border border-dashed border-gray-200">
             <Layers size={40} className="mb-3 opacity-20" />
             <p className="text-sm font-bold italic tracking-wide text-gray-400">Ready for processing...</p>
           </div>
         ) : (
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4 pb-4">
+          <div className={`grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4 pb-4 transition-opacity duration-300 ${isProcessing ? 'opacity-50' : 'opacity-100'}`}>
             {slicedImages.map((img) => (
               <div
                 key={img.id}
