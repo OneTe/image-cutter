@@ -10,7 +10,7 @@ const Footer: React.FC = () => {
         </p>
         <div className="flex items-center gap-6">
           <a 
-            href="https://github.com/OneTe/iamge-cutter"
+            href="https://github.com/OneTe/image-cutter"
             target="_blank" 
             rel="noopener noreferrer" 
             className="text-gray-400 hover:text-emerald-500 transition-colors flex items-center gap-2 text-sm font-bold"

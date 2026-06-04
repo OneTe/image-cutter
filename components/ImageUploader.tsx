@@ -52,7 +52,7 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({ onImagesSelected, texts }
         relative group cursor-pointer flex flex-col items-center justify-center w-full h-80 
         rounded-2xl border-2 border-dashed transition-all duration-300
         ${isDragging 
-          ? 'border-indigo-500 bg-indigo-50 scale-[1.01]' 
+          ? 'border-emerald-500 bg-emerald-50 scale-[1.01]' 
           : 'border-gray-300 bg-white hover:bg-gray-50 hover:border-gray-400'
         }
       `}
@@ -69,7 +69,7 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({ onImagesSelected, texts }
       <div className="flex flex-col items-center gap-4 text-center p-6 transition-transform duration-300 group-hover:-translate-y-1">
         <div className={`
           p-4 rounded-full transition-colors duration-300
-          ${isDragging ? 'bg-indigo-100 text-indigo-600' : 'bg-gray-100 text-gray-500 group-hover:bg-indigo-50 group-hover:text-indigo-600'}
+          ${isDragging ? 'bg-emerald-100 text-emerald-600' : 'bg-gray-100 text-gray-500 group-hover:bg-emerald-50 group-hover:text-emerald-600'}
         `}>
           {isDragging ? <Upload size={32} /> : <ImageIcon size={32} />}
         </div>
